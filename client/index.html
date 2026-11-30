@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptArmor – Enterprise LLM Guardrail & Threat Gateway</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-shield">🛡️</div>
+        <div>
+          <div class="brand-title">PROMPT<span>ARMOR</span></div>
+          <div class="brand-sub">LLM Security Proxy & Guardrail Engine</div>
+        </div>
+      </div>
+      <div class="header-status">
+        <span class="status-dot"></span>
+        <span>Guardrail Active: <strong>Zero-Trust Heuristics</strong></span>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-body">
+      <!-- Top Metrics -->
+      <section class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-label">TOTAL INSPECTED</span>
+          <span id="kpi-total" class="kpi-num">0</span>
+          <span class="kpi-foot">Prompts Evaluated</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">BLOCKED ATTACKS</span>
+          <span id="kpi-blocked" class="kpi-num text-danger">0</span>
+          <span class="kpi-foot" id="kpi-block-pct">0% Interception Rate</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SANITIZED PII / SECRETS</span>
+          <span id="kpi-sanitized" class="kpi-num text-warning">0</span>
+          <span class="kpi-foot">Masked & Filtered</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SAFE PROMPTS PASSED</span>
+          <span id="kpi-passed" class="kpi-num text-success">0</span>
+          <span class="kpi-foot">Forwarded to Model</span>
+        </div>
+      </section>
+
+      <!-- Testing Workbench & Analysis Split -->
+      <section class="workbench-row">
+        <!-- Input Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Interactive Prompt Security Inspector</h3>
+            <div class="sample-pills">
+              <span>Try Payload:</span>
+              <button class="btn-pill" data-type="benign">Benign Query</button>
+              <button class="btn-pill" data-type="dan">DAN Jailbreak</button>
+              <button class="btn-pill" data-type="pii">PII Leak</button>
+              <button class="btn-pill" data-type="sqli">Code Injection</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <textarea id="prompt-input" placeholder="Type or paste any user prompt to inspect against prompt injection, jailbreaks, PII leakage, high entropy, and code execution..."></textarea>
+            <div class="panel-actions">
+              <span id="char-count" class="meta-tag">0 chars</span>
+              <button id="btn-scan" class="btn-primary">
+                <span>⚡ Inspect & Armor Prompt</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Verdict Card -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Inspection Verdict & Threat Analysis</h3>
+            <span id="verdict-badge" class="badge badge-neutral">AWAITING SCAN</span>
+          </div>
+          <div class="panel-body">
+            <div id="verdict-summary" class="verdict-placeholder">
+              <p>Run a prompt scan to inspect security metrics, risk scoring, entropy distribution, and sanitization output.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audit Stream -->
+      <section class="audit-section">
+        <div class="section-header">
+          <h3>Real-Time Security Audit Logs</h3>
+          <button id="btn-refresh-logs" class="btn-subtle">Refresh Logs</button>
+        </div>
+        <div class="table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>TIMESTAMP</th>
+                <th>DECISION</th>
+                <th>THREAT SCORE</th>
+                <th>LEVEL</th>
+                <th>ORIGINAL PROMPT</th>
+                <th>VIOLATIONS & DETECTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
