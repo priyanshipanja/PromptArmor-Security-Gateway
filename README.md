@@ -12,7 +12,7 @@ Built completely using native Python 3 standard libraries and a cybersecurity da
 
 ---
 
-## 🛡️ Multi-Vector Defense Pipeline
+## Multi-Vector Defense Pipeline
 
 1. **Jailbreak & Prompt Injection Interception:**
    - Detects system directive overrides (`ignore previous instructions`), persona hijacking (DAN mode, unaligned models), system prompt extraction attempts, and special token injection (`<|im_start|>`, `[INST]`).
@@ -27,7 +27,7 @@ Built completely using native Python 3 standard libraries and a cybersecurity da
 
 ---
 
-## 🏗️ Project Architecture
+## Project Architecture
 
 ```
 PromptArmor-Security-Gateway/
@@ -48,7 +48,7 @@ PromptArmor-Security-Gateway/
 
 ---
 
-## ⚡ Quickstart
+## Quickstart
 
 ### 1. Prerequisites
 - Python 3.8 or newer.
@@ -77,7 +77,7 @@ http://localhost:5055
 
 ---
 
-## 📡 REST API Reference
+## REST API Reference
 
 | Endpoint | Method | Description |
 |---|---|---|
@@ -94,6 +94,6 @@ curl -X POST http://localhost:5055/api/scan \
 
 ---
 
-## 📜 License
+## License
 
 MIT License © [Priyanshi Panja](https://github.com/priyanshipanja)
